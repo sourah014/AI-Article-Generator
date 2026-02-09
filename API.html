@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI article Generator</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding: 50px;">
+
+    <h2>🤖 AI Magic Article Generator</h2>
+    <input type="text" id="topicInput" placeholder="Enter a topic (e.g., Space)" style="padding: 10px; width: 300px;">
+    <button onclick="generate()" style="padding: 10px 20px; background: purple; color: white; border: none; cursor: pointer;">Generate</button>
+
+    <div id="result" style="margin-top: 20px; text-align: left; max-width: 600px; margin-left: auto; margin-right: auto; white-space: pre-wrap;"></div>
+
+    <script>
+        function generate() {
+            const topic = document.getElementById('topicInput').value;
+            const btn = document.querySelector('button');
+            const resultDiv = document.getElementById('result');
+            
+            if(!topic) { alert("Please enter a topic!"); return; }
+
+            btn.innerText = "Writing...";
+            resultDiv.innerText = "Connecting to AI...";
+
+            // Tera Make.com wala Link yahan hai
+            fetch('https://hook.eu1.make.com/7ab8k19qny88l3keavdor3tzincrjh9y?topic=' + encodeURIComponent(topic))
+            .then(response => response.text())
+            .then(data => {
+                resultDiv.innerText = data;
+                btn.innerText = "Generate";
+            })
+            .catch(error => {
+                resultDiv.innerText = "Error: " + error;
+                btn.innerText = "Generate";
+            });
+        }
+    </script>
+</body>
+</html>
